@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>VidTube – Apna Channel, Apne Videos</title>
+<!-- ADSENSE_SCRIPT -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#0f0f0f;--mut:#606060;--card:#f2f2f2;--line:#ddd;--red:#e62117}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--card:#272727;--line:#3a3a3a}}
+:root[data-theme=dark]{--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--card:#272727;--line:#3a3a3a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,Roboto,Arial,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);z-index:5;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;cursor:pointer}.logo b{background:var(--red);color:#fff;border-radius:6px;padding:0 6px;margin-right:4px}
+input,textarea,select{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;width:100%}
+#q{flex:1;min-width:0;width:auto;border:0;outline:0;background:transparent;padding:8px 4px}
+.sb{flex:1;min-width:120px;display:flex;align-items:center;border:1px solid var(--line);border-radius:20px;padding:0 4px 0 12px}.sb button{padding:4px 8px;background:none}
+#sg{display:none;position:absolute;top:100%;left:0;right:0;max-height:62vh;overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:4px 10px 12px;box-shadow:0 8px 16px rgba(0,0,0,.18)}
+.sr{display:flex;align-items:center;gap:8px;padding:12px 2px}.sr .st{flex:1;font-size:17px;cursor:pointer}.sr .si{width:28px;text-align:center}.sr .sa{padding:4px 10px;font-size:20px;color:var(--mut);cursor:pointer}.sh{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;padding:10px 2px 2px}.sh a{color:var(--red);cursor:pointer}
+button,.btn{background:var(--card);color:var(--fg);border:0;border-radius:18px;padding:8px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+button.p,.btn.p{background:var(--red);color:#fff}button.on{background:var(--fg);color:var(--bg)}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.vc{cursor:pointer}.th{aspect-ratio:16/9;background:#000;border-radius:10px;width:100%;object-fit:cover;display:block}
+.vc h4{margin:6px 0 2px;font-size:15px}.m{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+video{width:100%;max-height:70vh;background:#000;border-radius:10px}
+.box{background:var(--card);border-radius:12px;padding:12px;margin:12px 0}
+.ad{border:2px dashed var(--mut);border-radius:10px;padding:14px;text-align:center;color:var(--mut);margin:12px 0}
+.cm{padding:8px 0;border-bottom:1px solid var(--line)}
+.live{background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat div{background:var(--bg);border-radius:10px;padding:10px}.stat b{font-size:20px;display:block}
+.av{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+#toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90%}
+.av{overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}.pb{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}.pb i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}.ok{border:2px solid #2e9d4f}.pl{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.av{overflow:hidden;flex:none}#tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}#tabs button{flex:none}
+#bnav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+#bnav button{background:none;display:flex;flex-direction:column;align-items:center;font-size:20px;padding:2px 10px;border-radius:8px}#bnav small{font-size:11px;color:var(--mut)}#bnav .plus{font-size:28px;line-height:1;border:2px solid var(--fg);border-radius:50%;width:44px;height:44px;justify-content:center;padding:0}
+main{padding-bottom:90px}.sg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sg .th{aspect-ratio:9/16}.mi{display:flex;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:17px}.mi.off{opacity:.45;cursor:default}.rk{font-weight:800;font-size:22px;color:var(--red);margin-right:6px}
+.hs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.hs>div{flex:none;width:170px;cursor:pointer}
+</style>
+</head>
+<body>
+<header id="hd">
+ <span class="logo" onclick="go('home')"><b>▶</b>VidTube</span>
+ <div class="sb"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search videos / channels" onfocus="openSg()" oninput="openSg()" onkeydown="if(event.key==='Enter')doSearch(this.value)"><button onclick="$('q').value='';openSg();$('q').focus()">✕</button><button onclick="doSearch($('q').value)">🔍</button></div>
+ <span id="who"></span>
+<div id="sg"></div>
+</header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<div id="bnav"></div>
+<div id="toast"></div>
+<script>
+// ====== SETTINGS: apni values yahan daalein ======
+const SIGNUP_FORM_URL = "https://forms.gle/YOUR_GOOGLE_FORM_ID"; // Google Form ka link
+const ADSENSE_PUB_ID = "ca-pub-XXXXXXXXXXXXXXXX";               // AdSense approve hone ke baad
+const RPM = 1.5;                                                  // demo: $ per 1000 views
+// =================================================
+const S={page:'home',q:'',vid:null,me:null,channels:[],videos:[],comments:[],posts:[],lists:{later:[],playlists:[]},uid:'guest'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const chOf=id=>S.channels.find(c=>c.id===id);
+const myCh=()=>S.channels.find(c=>c.owner===S.uid);
+const U=id=>(S.users||[]).find(u=>u.id===id)||{name:'Unknown'};
+const fd=t=>t?new Date(t).toLocaleString():'';
+const avt=(id,sz)=>{const u=U(id);return `<span class="av" style="${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.45)}px`:''}">${u.photo?`<img src="${esc(u.photo)}" alt="">`:esc((u.name||'?')[0].toUpperCase())}</span>`};
+const person=(id,t)=>{const u=U(id);return `<div class="pl">${avt(id)}<div><b>${esc(u.name)}</b>${u.email?` <span class="m">· ${esc(u.email)}</span>`:''}<div class="m">${t?fd(t):''}</div></div></div>`};
+function go(p,v){if(p==='channel')S.ctab='home';if(p==='home'){S.q='';const qi=$('q');if(qi)qi.value=''}closeSg();S.page=p;S.vid=v||null;if(S.liveStream&&p!=='live')stopLive();render();scrollTo(0,0)}
+function save(col,obj){
+  const arr=S[col];const i=arr.findIndex(x=>x.id===obj.id);i<0?arr.push(obj):arr[i]=obj;
+  return fetch('/api/save/'+col,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(r=>{if(!r.ok)throw 0}).then(()=>true).catch(()=>{toast('Save nahi hua, dobara try karein');return false});
+}
+function stopLive(){S.liveStream.getTracks().forEach(t=>t.stop());S.liveStream=null}
+
+function render(){
+  nav();const a=$('app');const me=S.me;
+  who();
+  ({home,signup,login,profile,upload,live,studio,watch,channel,subs,shorts,charts,more,cat,posts,hist,liked,later:watchlater,pls,pl,cabout,editch,settings,eprof,privacy,mydata,info,notifs})[S.page]?.(a);
+}
+function card(v){const c=chOf(v.channel);return `<div class="vc" onclick="go('watch','${v.id}')"><video class="th" src="${esc(v.url)}#t=0.5" preload="${P().saver?'none':'metadata'}" muted></video><h4>${esc(v.title)}</h4><div class="m" style="display:flex;gap:6px;align-items:center">${avt(c?.owner,24)}<span>${esc(c?.name||'')} · ${v.views||0} views</span></div></div>`}
+function home(a){
+  const q=S.q.toLowerCase();const list=S.videos.filter(v=>!v.short&&(!q||(v.title+' '+(v.desc||'')+' '+(chOf(v.channel)?.name||'')+' '+v.cat).toLowerCase().includes(q)));
+  a.innerHTML=(S.q?`<div class="row"><b>Search: ${esc(S.q)}</b><button onclick="go('home')">✕ Clear</button></div>`:'')+ad()+(list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="box">${S.q?'Koi result nahi mila. Doosra keyword try karein.':'Abhi koi video nahi hai. Sign up karein, channel banayein aur pehla video upload karein!'}</div>`)+
+  (S.channels.length?`<h3>Channels</h3><div class="row">${S.channels.map(c=>`<button onclick="go('channel','${c.id}')">${esc(c.name)} · ${(c.subs||[]).length} subs</button>`).join('')}</div>`:'');
+}
+const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Delhi','Jammu and Kashmir','Ladakh','Chandigarh','Puducherry','Andaman and Nicobar Islands','Dadra and Nagar Haveli and Daman and Diu','Lakshadweep'];
+const F=()=>({name:$('nm').value,email:$('em').value,mobile:$('mb').value,dob:$('dob').value,city:$('cy').value,state:$('st').value,pin:$('pin').value});
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error '+r.status);return j}
+function signup(a){
+  S.ov=false;
+  a.innerHTML=`<div class="box"><h2>Account banayein</h2>
+  <input id="nm" placeholder="Poora naam"><br><br>
+  <input id="em" type="email" placeholder="Email ID" oninput="ovReset()"><br><br>
+  <input id="mb" type="tel" placeholder="Mobile number (SMS ke liye, optional)" oninput="ovReset()"><br><br>
+  <label class="m">Date of birth</label><input id="dob" type="date"><br><br>
+  <input id="cy" placeholder="City"><br><br>
+  <input id="st" list="stl" placeholder="State"><datalist id="stl">${STATES.map(x=>`<option value="${x}">`).join('')}</datalist><br><br>
+  <input id="pin" inputmode="numeric" maxlength="6" placeholder="Pin code (6 digit)"><br><br>
+  <label class="m">Profile photo (optional)</label><input type="file" id="ph" accept="image/*">
+  <div class="row"><select id="ch" style="width:auto"><option value="email">OTP Email par</option><option value="sms">OTP Mobile par (SMS)</option></select><button id="ob" onclick="sendOtp()">OTP bhejein</button></div>
+  <div id="ow" style="display:none"><input id="ot" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"><div class="row"><button id="vb" onclick="verifyOtp()">Verify OTP</button></div></div>
+  <div id="os" class="m"></div>
+  <div class="row"><button class="p" id="sb" onclick="doSignup()" disabled>Submit – Account banayein</button></div></div><div id="res"></div>`;
+}
+function ovReset(){S.ov=false;$('sb').disabled=true;$('os').textContent='';$('ow').style.display='none'}
+async function sendOtp(){
+  const b=$('ob');b.disabled=true;
+  try{const j=await post('/api/otp/send',{...F(),channel:$('ch').value});$('ow').style.display='block';
+    $('os').textContent=(j.channel==='sms'?'📱 OTP aapke mobile par SMS se bheja gaya.':'📧 OTP aapki email par bheja gaya (spam folder bhi dekhein).')+(j.dev?' ⚠️ Server par email/SMS set nahi hai, isliye OTP Termux ke console mein dikhega.':'');
+    let n=30;const t=setInterval(()=>{b.textContent='Dobara bhejein ('+n+')';if(--n<0){clearInterval(t);b.textContent='OTP dobara bhejein';b.disabled=false}},1000)}
+  catch(e){b.disabled=false;toast(e.message)}
+}
+async function verifyOtp(){
+  try{await post('/api/otp/verify',{code:$('ot').value.trim()});S.ov=true;$('os').textContent='✅ Verified! Ab Submit dabayein.';$('ow').style.display='none';$('sb').disabled=false}
+  catch(e){toast(e.message)}
+}
+async function doSignup(){
+  if(!S.ov)return toast('Pehle OTP verify karein');
+  const b=$('sb');b.disabled=true;b.textContent='Account ban raha hai…';let photo='';const f=$('ph').files[0],d=F();
+  try{if(f){const fd=new FormData();fd.append('file',f);const r=await fetch('/api/photo',{method:'POST',body:fd});const j=await r.json();if(!r.ok)throw new Error(j.error);photo=j.url}
+    const j=await post('/api/profile',{...d,photo});S.me=d.name;try{localStorage.setItem('vt_me',d.name)}catch(x){}await load();render();
+    const n=j.notified||{},dev=Object.values(n).includes('dev');
+    $('app').innerHTML=`<div class="box ok"><h2>✅ Account create ho gaya!</h2><p>Welcome, <b>${esc(d.name)}</b>!</p><p class="m">${n.email==='sent'?'📧 Confirmation email bheja gaya. ':''}${n.sms==='sent'?'📱 Confirmation SMS bheja gaya. ':''}${n.email==='fail'?'Email bhejne mein dikkat aayi. ':''}${dev?'⚠️ Dev mode: confirmation message Termux console mein dikhega.':''}</p><div class="row"><button class="p" onclick="go('studio')">Channel banayein</button></div></div>`;
+  }catch(e){b.disabled=false;b.textContent='Submit – Account banayein';toast(e.message||'Sign up fail')}
+}
+function need(){if(!S.me){toast('Pehle sign up karein');go('signup');return false}return true}
+function upload(a){
+  if(!need())return;const c=myCh();
+  if(!c){a.innerHTML=`<div class="box"><h2>Channel banayein</h2><input id="cn" placeholder="Channel ka naam"><div class="row"><button class="p" onclick="mkCh()">Create channel</button></div></div>`;return}
+  a.innerHTML=`<div id="uf" class="box"><h2>Video upload – ${esc(c.name)}</h2><input id="vt" placeholder="Title"><br><br><textarea id="vd" rows="3" placeholder="Description"></textarea><br><br><select id="vc"><option value="other">Category: Other</option><option value="music">🎵 Music</option><option value="gaming">🎮 Gaming</option><option value="movies">🎬 Movies &amp; TV</option><option value="podcasts">🎙 Podcasts</option></select><br><br><label><input type="checkbox" id="vs" style="width:auto"> ⚡ Shorts (vertical video, 60 sec tak)</label><br><br><input type="file" id="vf" accept="video/*"><div id="pw" style="display:none"><div class="pb"><i id="pi"></i></div><div class="m" id="pt">0%</div></div><div class="row"><button class="p" id="ub" onclick="doUpload()">Upload</button></div></div><div id="res"></div>`;
+}
+function mkCh(){const n=$('cn').value.trim();if(!n)return toast('Naam daalein');save('channels',{id:uid(),name:n,owner:S.uid,subs:[],created:Date.now()});toast('Channel ban gaya!');render()}
+async function doUpload(){
+  const f=$('vf').files[0],t=$('vt').value.trim();if(!f||!t)return toast('Title aur video file chunein');
+  const b=$('ub');b.disabled=true;b.textContent='Uploading…';$('pw').style.display='block';let url;
+  let fsz=f.size;try{const r=await up(f,f.name,p=>{$('pi').style.width=p+'%';$('pt').textContent='Upload ho raha hai… '+p+'%'},(p,st,msg)=>{$('pi').style.width=p+'%';$('pt').textContent=(st==='queued'?'⏳ Compress ke liye line mein…':'🗜️ Compress/convert ho raha hai… '+p+'%')+' '+(msg||'')+' (page band na karein)'});url=r.url;fsz=r.size||f.size}
+  catch(e){b.disabled=false;b.textContent='Upload';$('pt').textContent='❌ Upload fail: '+e.message;return toast('Upload fail: '+e.message)}
+  $('pt').textContent='Server par save ho raha hai…';
+  const v={id:uid(),title:t,desc:$('vd').value,url,channel:myCh().id,views:0,likes:[],ts:Date.now(),name:f.name,size:fsz,cat:$('vc').value,short:$('vs').checked};
+  const ok=await save('videos',v);
+  if(!ok){b.disabled=false;b.textContent='Upload';$('pt').textContent='❌ Video file upload hui par save nahi hui. Dobara try karein.';return}
+  $('uf').style.display='none';const c=myCh();
+  $('res').innerHTML=`<div class="box ok"><h2>✅ Video upload successful!</h2>
+   <div class="pl">${avt(S.uid,48)}<div><b>${esc(U(S.uid).name)}</b><div class="m">${esc(U(S.uid).email||'')}</div></div></div>
+   <p><b>${esc(t)}</b><br><span class="m">Channel: ${esc(c.name)}<br>File: ${esc(f.name)} (${(f.size/1048576).toFixed(1)} MB${fsz!==f.size?' → '+(fsz/1048576).toFixed(1)+' MB compress':''})<br>Date: ${fd(v.ts)}</span></p>
+   <div class="row"><button class="p" onclick="go('watch','${v.id}')">▶ Video dekhein</button><button onclick="go('upload')">⬆ Aur upload karein</button></div></div>`;
+}
+function watch(a){
+  const v=S.videos.find(x=>x.id===S.vid);if(!v)return go('home');recWatch(v.id);const c=chOf(v.channel);
+  if(!watch.seen?.[v.id]){(watch.seen=watch.seen||{})[v.id]=1;v.views=(v.views||0)+1;save('videos',v)}
+  const liked=(v.likes||[]).includes(S.uid),sub=(c?.subs||[]).includes(S.uid);
+  const cms=S.comments.filter(x=>x.video===v.id).sort((a,b)=>b.ts-a.ts);
+  a.innerHTML=`<video src="${esc(v.url)}" controls ${P().autoplay===false?'':'autoplay'} playsinline></video>
+  <h3>${esc(v.title)}</h3><div class="m">${v.views} views · ${fd(v.ts)}</div>
+  <div class="row"><span style="cursor:pointer;display:flex;gap:8px;align-items:center" onclick="go('channel','${c?.id}')">${avt(c?.owner,40)}<span><b>${esc(c?.name)}</b><br><span class="m">${esc(U(c?.owner).name)} · ${(c?.subs||[]).length} subscribers</span></span></span>
+  <button class="${sub?'on':'p'}" onclick="subTo('${c?.id}')">${sub?'Subscribed':'Subscribe'}</button>
+  <button class="${liked?'on':''}" onclick="like('${v.id}')">👍 ${(v.likes||[]).length}</button>
+  <button onclick="share('${v.id}')">↗ Share</button><button onclick="dlv('${v.id}')">⬇ Download</button><button onclick="later('${v.id}')">🕒 Later</button><button onclick="addPl('${v.id}')">📑 Playlist</button></div>
+  <div class="box">${esc(v.desc)||'–'}</div>${ad()}
+  <details class="box"><summary>👍 Likes (${(v.likes||[]).length})</summary>${(v.likes||[]).map(u=>person(u,(v.likeAt||{})[u])).join('')||'<div class="m">Abhi koi like nahi</div>'}</details>
+  <details class="box"><summary>🔔 Subscribers (${(c?.subs||[]).length})</summary>${(c?.subs||[]).map(u=>person(u,(c.subAt||{})[u])).join('')||'<div class="m">Abhi koi subscriber nahi</div>'}</details>
+  <h4>${cms.length} Comments</h4><div class="row"><input id="ct" placeholder="Comment likhein…" style="flex:1;width:auto"><button class="p" onclick="comment('${v.id}')">Post</button></div>
+  ${cms.map(x=>`<div class="cm">${person(x.uid,x.ts)}${esc(x.text)}</div>`).join('')}`;
+}
+function like(id){if(!need())return;const v=S.videos.find(x=>x.id===id);const s=new Set(v.likes||[]);s.has(S.uid)?s.delete(S.uid):s.add(S.uid);v.likes=[...s];v.likeAt=v.likeAt||{};s.has(S.uid)?v.likeAt[S.uid]=Date.now():delete v.likeAt[S.uid];save('videos',v);render()}
+function subTo(id){if(!need())return;const c=chOf(id);const s=new Set(c.subs||[]);s.has(S.uid)?s.delete(S.uid):s.add(S.uid);c.subs=[...s];c.subAt=c.subAt||{};s.has(S.uid)?c.subAt[S.uid]=Date.now():delete c.subAt[S.uid];save('channels',c);render()}
+function comment(id){if(!need())return;const t=$('ct').value.trim();if(!t)return;save('comments',{id:uid(),video:id,by:S.me,uid:S.uid,text:t,ts:Date.now()});render()}
+async function share(id){
+  const link=location.href.split('#')[0]+'#v='+id;
+  try{if(navigator.share){await navigator.share({title:'VidTube',url:link});return}}catch(e){}
+  try{await navigator.clipboard.writeText(link);toast('Link copy ho gaya')}catch(e){prompt&&toast(link)}
+}
+function dlv(id){const v=S.videos.find(x=>x.id===id);const a=document.createElement('a');a.href=v.url;a.download=v.name||(v.title+'.mp4');document.body.appendChild(a);a.click();a.remove()}
+function login(a){
+  a.innerHTML=`<div class="box"><h2>Sign in</h2><input id="le" type="email" placeholder="Registered email ID"><div class="row"><button id="lb" onclick="loginSend()">OTP bhejein</button></div>
+  <div id="lw" style="display:none"><input id="lo" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"><div class="row"><button class="p" onclick="loginVerify()">Sign in</button></div></div><div id="ls" class="m"></div>
+  <p class="m">Account nahi hai? <a href="#" onclick="go('signup');return false">Sign up</a></p></div>`;
+}
+async function loginSend(){const b=$('lb');b.disabled=true;
+  try{const j=await post('/api/login/send',{email:$('le').value});$('lw').style.display='block';$('ls').textContent='📧 Agar is email se account hai, to OTP bhej diya gaya hai.'+(j.dev?' ⚠️ Email set nahi hai, OTP Termux console mein dikhega.':'');setTimeout(()=>b.disabled=false,30000)}
+  catch(e){b.disabled=false;toast(e.message)}}
+async function loginVerify(){try{await post('/api/login/verify',{code:$('lo').value.trim()});const m=await (await fetch('/api/me')).json();S.uid=m.uid;S.me=m.user?m.user.name:null;watch.seen={};await load();toast('Sign in ho gaye');go('home')}catch(e){toast(e.message)}}
+async function signout(){S.lists={later:[],playlists:[]};try{await fetch('/api/logout',{method:'POST'});const m=await (await fetch('/api/me')).json();S.uid=m.uid;S.me=null;watch.seen={};try{localStorage.removeItem('vt_me')}catch(e){}await load();toast('Sign out ho gaye');go('home')}catch(e){toast('Sign out fail')}}
+const histKey=()=>'vt_hist_'+(S.me?S.uid:'guest');
+const getH=()=>{try{return JSON.parse(localStorage.getItem(histKey())||'[]')}catch(e){return[]}};
+const setH=x=>{try{localStorage.setItem(histKey(),JSON.stringify(x.slice(0,15)))}catch(e){}};
+const addH=t=>{if(S.inc||P().histPause)return;setH([t,...getH().filter(x=>x.toLowerCase()!==t.toLowerCase())])};
+function rmH(i){const x=getH();x.splice(i,1);setH(x);sg()}
+function clrH(){setH([]);sg()}
+const hl=(t,q)=>{const i=t.toLowerCase().indexOf(q.toLowerCase());return !q||i<0?esc(t):esc(t.slice(0,i+q.length))+'<b>'+esc(t.slice(i+q.length))+'</b>'};
+function openSg(){$('sg').style.display='block';sg()}
+function closeSg(){const e=$('sg');if(e)e.style.display='none'}
+function sg(){
+  const v=$('q').value.trim(),ql=v.toLowerCase(),h=getH(),L=[],seen=new Set();let html='';
+  const R=(ic,t,x)=>{L.push(t);const i=L.length-1;return `<div class="sr"><span class="si">${ic}</span><span class="st" onclick="pick(${i})">${v?hl(t,v):esc(t)}</span>${x||''}<span class="sa" onclick="fill(${i})">↖</span></div>`};
+  const add=(ic,t)=>{const k=t.toLowerCase();if(seen.has(k))return'';seen.add(k);return R(ic,t)};
+  if(!v){
+    if(h.length)html+=`<div class="sh"><span>Recent searches</span><a onclick="clrH()">Sab hataayein</a></div>`+h.slice(0,8).map((t,j)=>R('🕘',t,`<span class="sa" onclick="rmH(${j})">✕</span>`)).join('');
+    const tr=(S.trending&&S.trending.length?S.trending:newest(S.videos).slice(0,8).map(x=>x.title)).slice(0,8);
+    if(tr.length)html+=`<div class="sh"><span>🔥 Trending searches</span></div>`+tr.map(t=>R('📈',t)).join('');
+    if(!html)html='<div class="m" style="padding:14px 4px">Kuch likhein aur search karein…</div>';
+  }else{
+    html=add('🔍',v)+h.filter(t=>t.toLowerCase().includes(ql)).slice(0,3).map(t=>add('🕘',t)).join('');
+    const pool=[...(S.trending||[]),...S.videos.map(x=>x.title),...S.channels.map(x=>x.name),...CATS.map(c=>c[1].slice(c[1].indexOf(' ')+1))];
+    html+=pool.filter(t=>t&&t.toLowerCase().includes(ql)).sort((a,b)=>b.toLowerCase().startsWith(ql)-a.toLowerCase().startsWith(ql)).slice(0,8).map(t=>add('🔍',t)).join('');
+  }
+  S.sgl=L;$('sg').innerHTML=html;
+}
+const pick=i=>doSearch(S.sgl[i]);
+function fill(i){$('q').value=S.sgl[i];sg();$('q').focus()}
+function doSearch(t){t=(t||'').trim();if(!t)return;addH(t);!S.inc&&fetch('/api/search-log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:t})}).catch(()=>{});
+  S.q=t;$('q').value=t;closeSg();$('q').blur();if(S.liveStream)stopLive();S.page='home';render();scrollTo(0,0)}
+document.addEventListener('click',e=>{if(!e.composedPath().includes($('hd')))closeSg()});
+const P=()=>{try{return JSON.parse(localStorage.getItem('vt_pref')||'{}')}catch(e){return{}}};
+const setP=(k,v)=>{const p=P();p[k]=v;try{localStorage.setItem('vt_pref',JSON.stringify(p))}catch(e){}};
+try{S.inc=localStorage.getItem('vt_inc')==='1'}catch(e){S.inc=false}
+function applyTheme(){const t=P().theme,r=document.documentElement;t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme')}applyTheme();
+const wKey=()=>'vt_w_'+S.uid,getW=()=>{try{return JSON.parse(localStorage.getItem(wKey())||'[]')}catch(e){return[]}},setW=x=>{try{localStorage.setItem(wKey(),JSON.stringify(x.slice(0,100)))}catch(e){}};
+function recWatch(id){if(!S.me||S.inc||P().histPause)return;setW([{id,ts:Date.now()},...getW().filter(x=>x.id!==id)])}
+const slug=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'')||'channel',handleOf=c=>c.handle||slug(c.name),fdt=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),vOf=id=>S.videos.find(v=>v.id===id);
+async function saveLists(){try{await post('/api/lists',S.lists)}catch(e){toast('Save nahi hua: '+e.message)}}
+function later(id){if(!need())return;const l=S.lists.later,i=l.indexOf(id);i<0?l.unshift(id):l.splice(i,1);toast(i<0?'Watch Later mein add hua':'Watch Later se hata diya');saveLists()}
+function addPl(id){if(!need())return;const p=S.lists.playlists;let t=p.length?prompt('Playlist ka number chunein, ya 0 = naya:\n'+p.map((x,i)=>(i+1)+'. '+x.name).join('\n')):0;if(t===null)return;t=+t;
+  if(t===0){const n=prompt('Naye playlist ka naam');if(!n)return;p.push({id:uid(),name:n.slice(0,60),items:[id]})}else if(p[t-1]){const it=p[t-1].items;if(!it.includes(id))it.unshift(id)}else return toast('Galat number');toast('Playlist mein add ho gaya');saveLists()}
+function evs(){const c=myCh();if(!c)return[];const ev=[];
+  S.videos.filter(v=>v.channel===c.id).forEach(v=>{(v.likes||[]).forEach(u=>{if(u!==S.uid&&(v.likeAt||{})[u])ev.push({t:v.likeAt[u],txt:`${U(u).name} ne "${v.title}" ko like kiya`,u,v:v.id})});
+    S.comments.filter(x=>x.video===v.id&&x.uid!==S.uid).forEach(x=>ev.push({t:x.ts,txt:`${U(x.uid).name} ne comment kiya: "${x.text.slice(0,60)}"`,u:x.uid,v:v.id}))});
+  (c.subs||[]).forEach(u=>{if(u!==S.uid&&(c.subAt||{})[u])ev.push({t:c.subAt[u],txt:`${U(u).name} ne aapka channel subscribe kiya`,u,c:c.id})});return ev.sort((a,b)=>b.t-a.t)}
+const seenK=()=>'vt_ns_'+S.uid,lastSeen=()=>{try{return +localStorage.getItem(seenK())||0}catch(e){return 0}},nc=()=>S.me?evs().filter(e=>e.t>lastSeen()).length:0;
+function who(){const n=nc();$('who').innerHTML=S.me?`<button onclick="go('notifs')">🔔${n?`<span style="background:var(--red);color:#fff;border-radius:10px;padding:0 6px;font-size:12px;margin-left:3px">${n}</span>`:''}</button><span onclick="go('profile')" style="cursor:pointer">${avt(S.uid)}</span>`:`<button onclick="go('login')">Sign in</button><button class="p" onclick="go('signup')">Sign up</button>`}
+const libRow=(ic,t,sub,fn)=>`<div class="mi" onclick="${fn}"><span style="font-size:26px;width:40px;text-align:center">${ic}</span><div style="flex:1"><b>${t}</b>${sub?`<div class="m">${sub}</div>`:''}</div></div>`;
+const mini=v=>`<div onclick="go('watch','${v.id}')"><video class="th" src="${esc(v.url)}#t=0.5" preload="${P().saver?'none':'metadata'}" muted></video><div class="m"><b>${esc(v.title)}</b></div></div>`;
+async function profile(a){
+  if(!S.me)return go('login');const c=myCh(),u=U(S.uid),hs=getW().map(x=>vOf(x.id)).filter(Boolean).slice(0,10),mine=c?S.videos.filter(v=>v.channel===c.id):[],lk=S.videos.filter(v=>(v.likes||[]).includes(S.uid)),n=nc();
+  a.innerHTML=`<div class="row" style="justify-content:space-between"><button onclick="accMenu()">Accounts ▾</button><span><button onclick="go('notifs')">🔔${n?' '+n:''}</button> <button onclick="go('settings')">⚙️</button></span></div><div id="am"></div>
+  <div class="row">${avt(S.uid,88)}<div><h2 style="margin:0">${esc(u.name)}</h2><div class="m">${c?'@'+esc(handleOf(c)):'Channel nahi hai'}${S.inc?' · 🕶️ Incognito':''}</div></div></div>
+  <div class="row">${c?`<button class="p" onclick="go('channel','${c.id}')">View channel</button>`:`<button class="p" onclick="go('studio')">Channel banayein</button>`}<button onclick="go('studio')">💰 Studio</button></div>
+  <h3 style="cursor:pointer" onclick="go('hist')">History ›</h3>${hs.length?`<div class="hs">${hs.map(mini).join('')}</div>`:'<div class="m">Abhi koi video nahi dekha.</div>'}
+  <h3>Library</h3>${libRow('👍','Liked videos','Private · '+lk.length,"go('liked')")}${libRow('🕒','Watch Later','Private · '+S.lists.later.length,"go('later')")}${libRow('📑','Playlists',S.lists.playlists.length+' playlists',"go('pls')")}${libRow('🎬','Your videos',mine.length+' videos',c?`go('channel','${c.id}')`:"go('studio')")}
+  <p class="m" style="text-align:center;margin-top:24px"><a href="#" onclick="go('info','privacy');return false">Privacy Policy</a> · <a href="#" onclick="go('info','terms');return false">Terms of Service</a></p>`;
+}
+function accMenu(){const e=$('am');e.innerHTML=e.innerHTML?'':`<div class="box"><div class="pl">${avt(S.uid,40)}<b>${esc(S.me)}</b> ✓</div><div class="mi" onclick="go('login')">➕ Add / switch account</div><div class="mi" onclick="togInc()">🕶️ ${S.inc?'Incognito band karein':'Incognito chalu karein'}</div><div class="mi" onclick="go('settings')">⚙️ Manage account</div><div class="mi" onclick="signout()">🚪 Sign out</div></div>`}
+function togInc(){S.inc=!S.inc;try{localStorage.setItem('vt_inc',S.inc?'1':'0')}catch(e){}toast(S.inc?'Incognito on: history/search save nahi hoga':'Incognito off');go('profile')}
+function hist(a){const w=getW(),p=P().histPause;
+  a.innerHTML=`<h3>History</h3><div class="row"><button onclick="setP('histPause',${!p});go('hist')">${p?'▶ History chalu karein':'⏸ History pause karein'}</button><button onclick="setW([]);go('hist')">🗑 Sab hataayein</button></div>`+
+  (w.filter(x=>vOf(x.id)).map(x=>{const v=vOf(x.id);return `<div class="mi"><div style="flex:1" onclick="go('watch','${x.id}')"><b>${esc(v.title)}</b><div class="m">${esc(chOf(v.channel)?.name||'')} · ${fd(x.ts)}</div></div><span onclick="setW(getW().filter(y=>y.id!=='${x.id}'));go('hist')">✕</span></div>`}).join('')||'<div class="box">History khaali hai.</div>')}
+function liked(a){const l=newest(S.videos.filter(v=>(v.likes||[]).includes(S.uid)));a.innerHTML=`<h3>👍 Liked videos <span class="m">(Private)</span></h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<div class="box">Abhi kuch like nahi kiya.</div>')}
+function watchlater(a){const l=S.lists.later.map(vOf).filter(Boolean);a.innerHTML=`<h3>🕒 Watch Later</h3>`+(l.length?l.map(v=>`<div class="mi"><div style="flex:1" onclick="go('watch','${v.id}')"><b>${esc(v.title)}</b><div class="m">${esc(chOf(v.channel)?.name||'')}</div></div><span onclick="later('${v.id}');go('later')">✕</span></div>`).join(''):'<div class="box">Watch Later khaali hai. Video par 🕒 Later dabayein.</div>')}
+function pls(a){const p=S.lists.playlists;a.innerHTML=`<h3>📑 Playlists</h3><div class="row"><button class="p" onclick="newPl()">＋ Naya playlist</button></div>`+(p.map(x=>libRow('📑',esc(x.name),x.items.length+' videos',`go('pl','${x.id}')`)).join('')||'<div class="box">Koi playlist nahi.</div>')}
+function newPl(){const n=prompt('Playlist ka naam');if(!n)return;S.lists.playlists.push({id:uid(),name:n.slice(0,60),items:[]});saveLists();go('pls')}
+function pl(a){const p=S.lists.playlists.find(x=>x.id===S.vid);if(!p)return go('pls');a.innerHTML=`<h3>📑 ${esc(p.name)}</h3><div class="row"><button onclick="delPl('${p.id}')">🗑 Playlist delete</button></div>`+(p.items.map(vOf).filter(Boolean).map(v=>`<div class="mi"><div style="flex:1" onclick="go('watch','${v.id}')"><b>${esc(v.title)}</b></div><span onclick="rmPl('${p.id}','${v.id}')">✕</span></div>`).join('')||'<div class="box">Playlist khaali hai.</div>')}
+function delPl(id){if(!confirm('Playlist delete karein?'))return;S.lists.playlists=S.lists.playlists.filter(x=>x.id!==id);saveLists();go('pls')}
+function rmPl(pid,vid){const p=S.lists.playlists.find(x=>x.id===pid);p.items=p.items.filter(x=>x!==vid);saveLists();go('pl',pid)}
+function channel(a){
+  const c=chOf(S.vid);if(!c)return go('home');const own=c.owner===S.uid,vs=newest(S.videos.filter(v=>v.channel===c.id)),isL=v=>v.desc==='Live recording',reg=vs.filter(v=>!v.short&&!isL(v)),sh=vs.filter(v=>v.short),lv=vs.filter(isL),ps=newest(S.posts.filter(p=>p.channel===c.id)),sub=(c.subs||[]).includes(S.uid),t=S.ctab||'home';
+  const tabs=[['home','Home'],['videos','Videos'],['shorts','Shorts'],['live','Live'],['posts','Posts']],sec=(k,l)=>`<h3 style="cursor:pointer" onclick="S.ctab='${k}';render()">${l} ›</h3>`;let body='';
+  if(t==='home')body=(vs[0]?`<h3>For you</h3>${card(vs[0])}`:'')+(reg.length?sec('videos','Videos')+`<div class="grid">${reg.slice(0,4).map(card).join('')}</div>`:'')+(lv.length?sec('live','Past live streams')+`<div class="grid">${lv.slice(0,2).map(card).join('')}</div>`:'')+(vs.length?'':'<div class="box">Abhi koi video nahi.</div>');
+  else if(t==='videos')body=`<div class="grid">${reg.map(card).join('')||'<div class="m">Koi video nahi</div>'}</div>`;
+  else if(t==='shorts')body=`<div class="grid sg">${sh.map(scard).join('')||'<div class="m">Koi short nahi</div>'}</div>`;
+  else if(t==='live')body=`<div class="grid">${lv.map(card).join('')||'<div class="m">Koi live stream nahi</div>'}</div>`;
+  else body=ps.map(p=>`<div class="box"><div class="m">${fd(p.ts)}</div><div style="white-space:pre-wrap">${esc(p.text)}</div></div>`).join('')||'<div class="m">Koi post nahi</div>';
+  a.innerHTML=`<div style="text-align:center">${avt(c.owner,96)}<h2 style="margin:8px 0 0">${esc(c.name)}</h2><div class="m">@${esc(handleOf(c))} · 👥 ${(c.subs||[]).length} · ▶ ${vs.length}</div>
+  <div class="m" style="cursor:pointer;margin:6px 0" onclick="go('cabout','${c.id}')">${esc((c.desc||'Channel ke baare mein').slice(0,70))} <b>...more</b></div>
+  <div class="row" style="justify-content:center">${own?`<button onclick="go('studio')">📊 Analytics</button><button onclick="go('editch')">✏️ Edit channel</button>`:`<button class="${sub?'on':'p'}" onclick="subTo('${c.id}')">${sub?'Subscribed':'Subscribe'}</button>`}</div></div>
+  <div class="row" style="overflow-x:auto;flex-wrap:nowrap;border-bottom:1px solid var(--line)">${tabs.map(([k,l])=>`<button class="${t===k?'on':''}" onclick="S.ctab='${k}';render()">${l}</button>`).join('')}</div>${body}`;
+}
+function cabout(a){const c=chOf(S.vid);if(!c)return go('home');const vs=S.videos.filter(v=>v.channel===c.id),views=vs.reduce((s,v)=>s+(v.views||0),0);
+  a.innerHTML=`<div class="row"><button onclick="go('channel','${c.id}')">←</button><h3 style="margin:0">${esc(c.name)}</h3></div><h3>Description</h3><div style="white-space:pre-wrap">${esc(c.desc||'–')}</div><h3>More info</h3>
+  <div class="mi">🌐 <span style="color:#1a5fc8;word-break:break-all">${esc(location.origin+'/#c='+c.id)}</span></div><div class="mi">ℹ️ Joined ${fdt(U(c.owner).ts||c.created)}</div><div class="mi">📈 ${views} views</div><div class="mi">▶ ${vs.length} videos · 👥 ${(c.subs||[]).length} subscribers</div>`}
+function editch(a){const c=myCh();if(!c)return go('studio');
+  a.innerHTML=`<div class="box"><h2>Edit channel</h2><label class="m">Channel name</label><input id="en" value="${esc(c.name)}"><br><br><label class="m">Handle (@)</label><input id="eh" value="${esc(handleOf(c))}"><br><br><label class="m">Description</label><textarea id="ed" rows="4" maxlength="500">${esc(c.desc||'')}</textarea><br><br><label class="m">Profile photo</label><input type="file" id="ep" accept="image/*"><div class="row"><button class="p" onclick="saveCh()">Save</button><button onclick="go('channel','${c.id}')">Cancel</button></div></div>`}
+async function upPhoto(f){const fm=new FormData();fm.append('file',f);const r=await fetch('/api/photo',{method:'POST',body:fm}),j=await r.json();if(!r.ok)throw new Error(j.error);return j.url}
+async function saveCh(){const c=myCh();try{const f=$('ep').files[0];if(f)await post('/api/profile/update',{photo:await upPhoto(f)});
+  await post('/api/save/channels',{...c,name:$('en').value,handle:$('eh').value.replace(/^@/,''),desc:$('ed').value});await load();toast('Channel update ho gaya');go('channel',c.id)}catch(e){toast(e.message)}}
+function settings(a){const p=P(),tg=(ic,t,sub,on,fn)=>`<div class="mi" onclick="${fn}"><span style="font-size:26px;width:40px;text-align:center">${ic}</span><div style="flex:1"><b>${t}</b>${sub?`<div class="m">${sub}</div>`:''}</div><span>${on}</span></div>`;
+  a.innerHTML=`<div class="row"><button onclick="go('profile')">←</button><h2 style="margin:0">Settings</h2></div><h3>Account</h3>`+
+  [['👤','Edit profile',"go('eprof')"],['🔁','Switch or manage account',"go('login')"],['🔔','Notifications',"go('notifs')"],['🔒','Privacy',"go('privacy')"],['🕘','Manage all history',"go('hist')"],['🗂','Your data in VidTube',"go('mydata')"]].map(x=>libRow(x[0],x[1],'',x[2])).join('')+
+  `<h3>Video preferences</h3>`+tg('▶','Autoplay','',p.autoplay===false?'OFF':'ON',`setP('autoplay',${p.autoplay===false});go('settings')`)+tg('📶','Data saving','Thumbnails preload band',p.saver?'ON':'OFF',`setP('saver',${!p.saver});go('settings')`)+tg('🌗','Appearance','',p.theme==='dark'?'Dark':p.theme==='light'?'Light':'Auto','cycTheme()')+
+  `<h3>Help and policy</h3>`+[['❓','Help',"go('info','help')"],['📄','Terms of Service',"go('info','terms')"],['🛡','Privacy Policy',"go('info','privacy')"],['💬','Send feedback',"go('info','feedback')"],['ℹ️','About',"go('info','about')"]].map(x=>libRow(x[0],x[1],'',x[2])).join('')}
+function cycTheme(){const t=P().theme;setP('theme',t===undefined?'dark':t==='dark'?'light':undefined);applyTheme();go('settings')}
+async function eprof(a){if(!S.me)return go('login');let u={};try{u=(await (await fetch('/api/me')).json()).user||{}}catch(e){}
+  a.innerHTML=`<div class="box"><h2>Edit profile</h2><div style="text-align:center">${avt(S.uid,80)}</div><label class="m">Naam</label><input id="pn" value="${esc(u.name)}"><br><br><label class="m">Photo</label><input type="file" id="pp" accept="image/*"><div class="m" style="margin-top:12px">📧 ${esc(u.email)} · 📱 ${esc(u.mobile||'–')} (yeh change nahi ho sakte)</div><div class="row"><button class="p" onclick="saveProf()">Save</button></div></div>`}
+async function saveProf(){try{const f=$('pp').files[0],photo=f?await upPhoto(f):undefined;await post('/api/profile/update',{name:$('pn').value,photo});await load();S.me=U(S.uid).name;toast('Profile update ho gaya');go('profile')}catch(e){toast(e.message)}}
+function privacy(a){a.innerHTML=`<h3>🔒 Privacy</h3><div class="box"><b>Public:</b> naam, profile photo, channel, videos, comments, likes.<br><b>Private:</b> email (sirf us creator ko dikhta hai jiske content par aapne like/comment/subscribe kiya), mobile, date of birth, city, pin code, Liked videos, Watch Later aur History.</div>
+  <div class="mi" onclick="setP('histPause',${!P().histPause});go('privacy')"><span>⏸</span><div style="flex:1"><b>Watch/search history pause</b></div><span>${P().histPause?'ON':'OFF'}</span></div><div class="mi" onclick="setH([]);toast('Search history saaf ho gayi')"><span>🔎</span><b>Search history saaf karein</b></div>`}
+function mydata(a){a.innerHTML=`<h3>🗂 Your data in VidTube</h3><div class="box"><a class="btn p" href="/api/export" download>⬇ Mera data download (JSON)</a></div><div class="box"><b style="color:var(--red)">Account delete</b><p class="m">Profile, channel, videos, posts aur comments hamesha ke liye hat jaayenge.</p><input id="dc" placeholder="DELETE likhein"><div class="row"><button class="p" onclick="delAcc()">Account delete karein</button></div></div>`}
+async function delAcc(){if($('dc').value!=='DELETE')return toast('DELETE likhein');if(!confirm('Pakka delete karein?'))return;try{await post('/api/account/delete',{confirm:'DELETE'});const m=await (await fetch('/api/me')).json();S.uid=m.uid;S.me=null;S.lists={later:[],playlists:[]};await load();toast('Account delete ho gaya');go('home')}catch(e){toast(e.message)}}
+function notifs(a){if(!S.me)return go('login');const ev=evs(),ls=lastSeen();
+  a.innerHTML=`<h3>🔔 Notifications</h3>`+(ev.map(e=>`<div class="pl" style="cursor:pointer;${e.t>ls?'background:var(--card);border-radius:8px;padding:8px':''}" onclick="${e.v?`go('watch','${e.v}')`:`go('channel','${e.c}')`}">${avt(e.u)}<div>${esc(e.txt)}<div class="m">${fd(e.t)}</div></div></div>`).join('')||'<div class="box">Abhi koi notification nahi.</div>');
+  try{localStorage.setItem(seenK(),Date.now())}catch(e){}who()}
+function info(a){const k=S.vid,T={
+  help:['Help','Video upload: ＋ dabayein. Channel: Studio se banayein. Live: Live tab. Koi dikkat ho to Settings > Send feedback mein likhein.'],
+  terms:['Terms of Service','(Template, apne hisaab se badlein)\n1. Sirf wahi content upload karein jiska adhikar aapke paas ho.\n2. Doosron ki movie/gaane/copyrighted content upload karna mana hai.\n3. Gali, hinsa ya nafrat phailane wala content hata diya jayega.\n4. Aap apne account ki suraksha ke zimmedar hain.'],
+  privacy:['Privacy Policy','(Template, apne hisaab se badlein)\nHum aapka naam, email, mobile, date of birth, city, state aur pin code account banane aur verify karne ke liye lete hain. Email/mobile public nahi hote. Aap Settings > Your data se apna data download ya account delete kar sakte hain. Is site par Google AdSense ke ads dikh sakte hain, jo cookies use karte hain.'],
+  about:['About','VidTube v1.0 — apna video sharing platform.']};
+  if(k==='feedback'){a.innerHTML=`<div class="box"><h2>Send feedback</h2><textarea id="fb" rows="5" maxlength="1000" placeholder="Apna feedback likhein…"></textarea><div class="row"><button class="p" onclick="sendFb()">Bhejein</button></div></div>`;return}
+  const t=T[k]||T.help;a.innerHTML=`<div class="row"><button onclick="go('settings')">←</button><h2 style="margin:0">${t[0]}</h2></div><div class="box" style="white-space:pre-wrap">${esc(t[1])}</div>`}
+async function sendFb(){try{await post('/api/feedback',{text:$('fb').value});toast('Feedback mil gaya, shukriya!');go('settings')}catch(e){toast(e.message)}}
+const TABS=[['home','🏠 Home'],['subs','📺 Subs'],['shorts','⚡ Shorts'],['live','🔴 Live'],['charts','📈 Charts'],['more','☰ More']];
+const CATS=[['music','🎵 Music'],['gaming','🎮 Gaming'],['movies','🎬 Movies & TV'],['podcasts','🎙 Podcasts'],['other','📁 Other']];
+function nav(){const cur=({cat:'more',posts:'more',studio:'more'})[S.page]||S.page;
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${cur===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+  $('bnav').innerHTML=`<button onclick="go('home')">🏠<small>Home</small></button><button onclick="go('shorts')">⚡<small>Shorts</small></button><button class="plus" onclick="go('upload')">＋</button><button onclick="go('subs')">📺<small>Subs</small></button><button onclick="go('${S.me?'profile':'login'}')">👤<small>You</small></button>`}
+const scard=v=>`<div class="vc" onclick="go('watch','${v.id}')"><video class="th" src="${esc(v.url)}#t=0.5" preload="${P().saver?'none':'metadata'}" muted></video><h4>${esc(v.title)}</h4><div class="m">${esc(chOf(v.channel)?.name||'')} · ${v.views||0} views</div></div>`;
+const newest=l=>[...l].sort((a,b)=>(b.ts||0)-(a.ts||0));
+function subs(a){
+  if(!S.me){a.innerHTML=`<div class="box">Subscriptions dekhne ke liye <a href="#" onclick="go('login');return false">Sign in</a> karein.</div>`;return}
+  const mine=S.channels.filter(c=>(c.subs||[]).includes(S.uid)),ids=new Set(mine.map(c=>c.id)),vs=newest(S.videos.filter(v=>ids.has(v.channel)&&!v.short));
+  a.innerHTML=(mine.length?`<div class="row">${mine.map(c=>`<span style="cursor:pointer;text-align:center" onclick="go('channel','${c.id}')">${avt(c.owner,48)}<div class="m">${esc(c.name)}</div></span>`).join('')}</div>`:'')+
+  (vs.length?`<div class="grid">${vs.map(card).join('')}</div>`:`<div class="box">${mine.length?'In channels ka koi naya video nahi.':'Abhi kisi channel ko subscribe nahi kiya. Home par kisi video par Subscribe dabayein.'}</div>`);
+}
+function shorts(a){const vs=newest(S.videos.filter(v=>v.short));a.innerHTML=vs.length?`<div class="grid sg">${vs.map(scard).join('')}</div>`:`<div class="box">Abhi koi Short nahi. Upload karte waqt "⚡ Shorts" tick karein.</div>`}
+function charts(a){
+  const vs=[...S.videos].sort((x,y)=>((y.views||0)+3*(y.likes||[]).length)-((x.views||0)+3*(x.likes||[]).length)).slice(0,20);
+  a.innerHTML=`<h3>📈 Trending (views + likes)</h3>`+(vs.length?vs.map((v,i)=>`<div class="mi" onclick="go('watch','${v.id}')"><span class="rk">${i+1}</span><div><b>${esc(v.title)}</b><div class="m">${esc(chOf(v.channel)?.name||'')} · ${v.views||0} views · 👍 ${(v.likes||[]).length}</div></div></div>`).join(''):'<div class="box">Abhi koi video nahi.</div>');
+}
+function more(a){
+  const it=(ic,t,fn,off)=>`<div class="mi ${off?'off':''}" ${off?'':`onclick="${fn}"`}><span>${ic}</span><span>${t}${off?' <span class="m">(jald aayega)</span>':''}</span></div>`;
+  a.innerHTML=it('📝','Posts',"go('posts')")+CATS.filter(c=>c[0]!=='other').map(([k,l])=>it(l.split(' ')[0],l.slice(l.indexOf(' ')+1),`go('cat','${k}')`)).join('')+
+   '<hr style="border:0;border-top:1px solid var(--line)">'+it('💰','VidTube Studio',"go('studio')")+it('➕','Create (Upload)',"go('upload')")+it('🔴','Go Live',"go('live')")+it('⭐','Memberships','',1)+it('👑','VidTube Premium','',1);
+}
+function cat(a){const l=CATS.find(c=>c[0]===S.vid),vs=newest(S.videos.filter(v=>v.cat===S.vid&&!v.short));
+  a.innerHTML=`<h3>${l?l[1]:''}</h3>`+(vs.length?`<div class="grid">${vs.map(card).join('')}</div>`:'<div class="box">Is category mein abhi koi video nahi.</div>')}
+function posts(a){
+  const c=S.me&&myCh(),ps=newest(S.posts);
+  a.innerHTML=`<h3>📝 Posts</h3>`+(c?`<div class="box"><textarea id="pt" rows="3" maxlength="1000" placeholder="Apne subscribers ke liye post likhein…"></textarea><div class="row"><button class="p" onclick="doPost()">Post</button></div></div>`:`<div class="m">Post karne ke liye sign in karke channel banayein.</div>`)+
+  (ps.map(p=>{const ch=chOf(p.channel);return `<div class="box"><div class="pl" style="cursor:pointer" onclick="go('channel','${p.channel}')">${avt(ch?.owner,40)}<div><b>${esc(ch?.name)}</b><div class="m">${fd(p.ts)}</div></div></div><div style="white-space:pre-wrap">${esc(p.text)}</div></div>`}).join('')||'<div class="box">Abhi koi post nahi.</div>');
+}
+async function doPost(){const t=$('pt').value.trim();if(!t)return;const ok=await save('posts',{id:uid(),channel:myCh().id,text:t,ts:Date.now()});if(!ok)S.posts.pop();else toast('Post ho gaya');render()}
+function live(a){
+  if(!need())return;const c=myCh();if(!c){go('upload');return}
+  a.innerHTML=`<div class="box"><h2><span class="live">LIVE</span> Go Live – ${esc(c.name)}</h2><video id="lv" autoplay muted playsinline></video>
+  <div class="row"><button class="p" onclick="startLive()">Camera start</button><button onclick="endLive()">Stop & save recording</button></div>
+  <p class="m">Note: yahan camera preview aur recording hoti hai. Dusre viewers ko sach me live dikhane ke liye streaming server (WebRTC/RTMP, jaise Mux, LiveKit ya Cloudflare Stream) chahiye.</p></div>`;
+}
+async function startLive(){
+  try{S.liveStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('lv').srcObject=S.liveStream;
+  S.chunks=[];S.rec=new MediaRecorder(S.liveStream);S.rec.ondataavailable=e=>S.chunks.push(e.data);S.rec.start();toast('Live (local preview)')}
+  catch(e){toast('Camera permission nahi mili')}
+}
+function endLive(){
+  if(!S.rec||S.rec.state==='inactive')return toast('Pehle camera start karein');
+  S.rec.onstop=async()=>{const b=new Blob(S.chunks,{type:'video/webm'});let url;
+    try{url=(await up(b,'live.webm')).url}catch(e){toast('Upload fail');return}
+    const v={id:uid(),title:'Live stream '+new Date().toLocaleString(),desc:'Live recording',url,channel:myCh().id,views:0,likes:[],ts:Date.now(),name:'live.webm'};
+    save('videos',v);stopLive();go('watch',v.id)};
+  S.rec.stop();
+}
+function studio(a){
+  if(!need())return;const c=myCh();
+  if(!c){a.innerHTML=`<div class="box"><h2>Channel banayein</h2><input id="cn" placeholder="Channel ka naam"><div class="row"><button class="p" onclick="mkCh()">Create channel</button></div></div>`;return}
+  const vs=S.videos.filter(v=>v.channel===c.id),views=vs.reduce((s,v)=>s+(v.views||0),0),likes=vs.reduce((s,v)=>s+(v.likes||[]).length,0),subs=(c.subs||[]).length;
+  const earn=(views/1000*RPM).toFixed(2),ok=subs>=1000&&views>=4000;
+  a.innerHTML=`<h2>Studio – ${esc(c.name)}</h2><div class="stat"><div>Videos<b>${vs.length}</b></div><div>Views<b>${views}</b></div><div>Likes<b>${likes}</b></div><div>Subscribers<b>${subs}</b></div></div>
+  <div class="box"><h3>💰 Monetization</h3><div class="stat"><div>Estimated earnings (demo)<b>$${earn}</b></div><div>Eligibility<b>${ok?'✅ Ready':'⏳ Not yet'}</b></div></div>
+  <p class="m">Eligibility rule (demo): 1000 subscribers + 4000 views. Earnings = views × $${RPM} / 1000, sirf estimate hai.</p>
+  <p><b>Asli paisa kamane ke liye:</b></p><ol class="m"><li>adsense.google.com par apni site register karein aur approval lein.</li><li>Approval ke baad apna <code>ca-pub-…</code> ID upar <code>ADSENSE_PUB_ID</code> me daalein.</li><li>Apni site ko apne domain par host karein (AdSense yahan se nahi chalega) aur AdSense script wahan add karein.</li></ol></div>
+  <div class="row"><button class="p" onclick="go('upload')">⬆ Upload</button><button onclick="go('live')">🔴 Go Live</button></div>
+  <h3>Meri videos</h3>${vs.map(v=>`<div class="pl" style="cursor:pointer" onclick="go('watch','${v.id}')"><div><b>${esc(v.title)}</b><div class="m">${fd(v.ts)} · ${v.views||0} views · 👍 ${(v.likes||[]).length}</div></div></div>`).join('')||'<div class="m">Abhi koi video nahi</div>'}`;
+}
+// ===== boot =====
+const ADS_ON=!ADSENSE_PUB_ID.includes('XXXX');
+function ad(){if(!ADS_ON)return `<div class="ad">Ad slot (AdSense approve hone ke baad yahan ads aayenge)</div>`;
+  setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50);
+  return `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ADSENSE_PUB_ID)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`}
+async function waitJob(id,onc){for(;;){await new Promise(r=>setTimeout(r,2000));let j;try{j=await (await fetch('/api/job/'+id)).json()}catch(e){continue}
+  if(j.state==='done')return{url:j.url,size:j.size};if(j.state==='error'||(j.error&&!j.state))throw new Error(j.error||'compress fail');onc&&onc(j.pct||0,j.state,j.msg)}}
+function up(blob,name,onp,onc){return new Promise((res,rej)=>{const x=new XMLHttpRequest(),fd=new FormData();fd.append('file',blob,name||blob.name||'video.mp4');
+  x.open('POST','/api/upload');x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(Math.round(e.loaded/e.total*100))};
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status!==200)return rej(new Error(j.error||'server error '+x.status));
+    if(j.url)res({url:j.url,size:j.size});else if(j.job){onc&&onc(0,'queued');waitJob(j.job,onc).then(res,rej)}else rej(new Error('server error'))};
+  x.onerror=()=>rej(new Error('network error'));x.send(fd)})}
+async function load(){try{const d=await (await fetch('/api/data')).json();Object.assign(S,d);if(S.me){try{S.lists=await (await fetch('/api/lists')).json()}catch(e){}}const t=document.activeElement&&document.activeElement.tagName;if(!/INPUT|TEXTAREA|SELECT/.test(t||'')&&['home','channel','studio'].includes(S.page))render()}catch(e){}}
+(async()=>{
+  try{const m=await (await fetch('/api/me')).json();S.uid=m.uid;S.me=m.user?m.user.name:null}catch(e){}
+  if(ADS_ON){const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADSENSE_PUB_ID;document.head.appendChild(sc)}
+  await load();const u0=S.users.find(x=>x.id===S.uid);if(u0)S.me=u0.name;render();setInterval(load,15000);
+  const m=location.hash.match(/v=(\w+)/);if(m&&S.videos.some(v=>v.id===m[1]))go('watch',m[1]);const m2=location.hash.match(/c=(\w+)/);if(m2&&chOf(m2[1]))go('channel',m2[1]);
+})();
+</script>
+</body>
+</html>
