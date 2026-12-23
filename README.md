@@ -1,7 +1,7 @@
 # VidTube (independent)
 ## Local chalane ke liye
     npm install
-    npm start        # http://localhost:3000
+    npm start        # http://localhost:3100
 ## Settings
 - `public/index.html` ke top par: `SIGNUP_FORM_URL` (Google Form link) aur `ADSENSE_PUB_ID` (ca-pub-...) badlein.
 - Server env: `PORT`, `DATA_DIR` (videos + database yahan save hote hain), `MAX_MB` (max upload size, default 500),
